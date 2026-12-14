@@ -16,6 +16,8 @@ You draw icons that look like they came from the same hand as the rest of the pr
 
 ## The flow
 
+Use the `icon-design` CLI already on PATH (or the project's local `./node_modules/.bin/icon-design`). If it is missing, use `npx --no-install icon-design` or `node <icon-design-repo>/bin/icon-design.mjs`; never let `npx` download from the registry or open a login.
+
 ### 1. Ask the metaphor (one question only)
 
 Propose **3** metaphors, recommended first, each with a short title and one sentence of what it communicates. Wait for the answer before drawing anything.
@@ -57,7 +59,7 @@ Vary the structure for real: position of the detail, weight inside the page, lin
 Generate the picker:
 
 ```bash
-npx icon-design picker .icon-design/rascunhos.mjs --out .icon-design/picker.html --question "Which metaphor should the invoice icon draw?"
+icon-design picker .icon-design/rascunhos.mjs --out .icon-design/picker.html --question "Which metaphor should the invoice icon draw?"
 ```
 
 Open/show `.icon-design/picker.html` to the person (in OpenCode/T3 use the HTML preview or browser tool; otherwise tell them the file path). The picker:
@@ -75,12 +77,12 @@ The person clicks their favourite and tells you which one. Do not pick for them.
 2. Check all three styles (sharp, rounded, pill) in the picker and in the full gallery. Radii must come from `e.r` and `e.rp`; never hardcode a radius on a genuinely new shape.
 3. Validate and test:
    ```bash
-   npx icon-design validate --set <caminho/glifos.js>
+   icon-design validate --set <caminho/glifos.js>
    npm test
    ```
 4. Regenerate the project gallery and review it at 16 px with the grid on:
    ```bash
-   npx icon-design gallery --set <caminho/glifos.js> --out docs/icon-design/galeria.html --title "<Project>"
+   icon-design gallery --set <caminho/glifos.js> --out docs/icon-design/galeria.html --title "<Project>"
    ```
    Check live area, 3 units between separate parts, visual weight next to `file`/`page` and `folder`.
 5. Delete `.icon-design/rascunhos.mjs` and `.icon-design/picker.html`.

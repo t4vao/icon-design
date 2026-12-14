@@ -62,7 +62,7 @@ Before accepting a new icon: look at it at 16 px and squint. If an area turns in
 
 ## Quality checklist
 
-Run `npx icon-design validate --set <glyph file>` and the project tests. It checks:
+Run `icon-design validate --set <glyph file>` and the project tests. It checks:
 
 - every glyph has `rotulo`, `uso` and a known `forma`;
 - only `<path>` and `<circle>` with absolute commands (`M L C Q A Z`);
@@ -85,5 +85,5 @@ Then review the gallery visually at 16, 20 and 24 px, light and dark, with the g
 ## Adding an icon by hand (when not using the picker)
 
 1. Add the glyph to `GLIFOS` using `contorno`, `linha`, `retangulo`, `circulo` and `ponto` from `icon-design`, with absolute commands only.
-2. `npx icon-design validate --set <glyph file>` and the project tests.
-3. `npx icon-design gallery --set <glyph file> --out <gallery.html>` and check all three styles, grid on, light and dark, 16 px.
+2. `icon-design validate --set <glyph file>` and the project tests.
+3. `icon-design gallery --set <glyph file> --out <gallery.html>` and check all three styles, grid on, light and dark, 16 px.
