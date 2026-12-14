@@ -5,6 +5,14 @@
   "type": "module",
   "license": "MIT",
   "author": "Gustavo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/t4vao/icon-design.git"
+  },
+  "homepage": "https://github.com/t4vao/icon-design#readme",
+  "bugs": {
+    "url": "https://github.com/t4vao/icon-design/issues"
+  },
   "keywords": [
     "icons",
     "icon-design",
