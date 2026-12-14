@@ -110,7 +110,7 @@ Install the skill with `icon-design install-skill` (use `--dir` for `.opencode/s
 Ask for a new icon  →  Pick your favourite  →  Use it, ask for more
 ```
 
-1. **Ask** — the person says they need an icon. The agent asks **one** question: *Which metaphor should the X icon draw?* with 3 numbered options, the recommended one first, each with a one-line description. No drawing before the answer.
+1. **Ask** — the person says they need an icon ("quero um ícone para home", "I need an icon for invoices"). The skill triggers right away and asks **one** question: *Which metaphor should the X icon draw?* with 3 numbered options, the recommended one first, each with a one-line description. No drawing before the answer.
 2. **Draw** — the agent writes 6 genuinely different variants to `.icon-design/rascunhos.mjs` using the geometry helpers (`e.r` / `e.rp`, never fixed radii).
 3. **Pick** — `icon-design picker` renders the 6 variants on a dark canvas with the 24 grid and keylines behind each, hover highlight and click to choose. The person picks their favourite; the agent does not pick for them.
 4. **Use** — the chosen icon appears in **Rounded / Pill / Sharp** with style tabs and **Copy SVG**. The agent copies it into `GLIFOS`, runs `icon-design validate` and the project tests, regenerates the gallery, and wires `<Icone nome="..." />` with the right accessibility.

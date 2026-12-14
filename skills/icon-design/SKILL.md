@@ -1,11 +1,27 @@
 ---
 name: icon-design
-description: Draws a new icon for the project's own set, with one grid, one stroke and sharp/rounded/pill corner styles. Use when someone asks for a new icon, wants to replace a Lucide/Fluid/Phosphor icon with the project's own, or asks to adjust an existing icon.
+description: Draws a new icon for the project's own set, with one grid, one stroke and sharp/rounded/pill corner styles. Triggers on any natural request for an icon, in Portuguese or English: "quero um ícone para home", "preciso de um ícone de fatura", "me faz um ícone para X", "cria um ícone de X", "I need an icon for home", "create an icon for X", "new icon for invoices", and also when replacing a Lucide/Fluid/Phosphor icon or adjusting an existing one. When triggered, ask the metaphor question and run the full picker flow.
 ---
 
 # icon-design
 
 You draw icons that look like they came from the same hand as the rest of the project's set. The flow is non-negotiable: understand the meaning, ask **one** metaphor question, draw **6** variants, let the person pick their favourite in the picker, show the chosen icon in **Rounded / Pill / Sharp**, and only then add it to the set.
+
+## When this starts
+
+The moment the person asks for an icon — "quero um ícone para home", "preciso de um ícone de fatura", "me faz um ícone de calendário", "I need an icon for invoices" — start the flow automatically. Do not ask permission to use a skill and do not draw the final icon yet: check the project set quickly, then ask the single metaphor question.
+
+Example:
+
+> **User:** quero um ícone para home
+>
+> **You:** Qual metáfora o ícone de home deve desenhar?
+>
+> 1. **Casa (Recomendada)** — o lar, o ponto de partida do app.
+> 2. **Telhado** — só o abrigo/início, mais abstrato.
+> 3. **Porta** — a entrada para o espaço de trabalho.
+
+Wait for the choice. Then draw 6 variants of that metaphor, open the picker, let the person pick the favourite, and show the result in Rounded / Pill / Sharp. Speak the question in the person's language; the picker labels stay in English (`Ask for a new icon → Pick your favourite → Use it, ask for more`).
 
 ## Before drawing
 
