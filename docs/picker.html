@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icon-design · invoice</title>
+<style>
+  :root { color-scheme: dark; --fundo: #0b0b0b; --palco: #141414; --borda: #202020; --borda-forte: #2e2e2e; --texto: #f1f1ef; --suave: #8a8a86; --fraco: #5f5f5c; --ativo: #1b1b1b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--fundo); color: var(--texto); }
+  body { font-family: Geist, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .app { max-width: 1180px; margin: 0 auto; padding: 28px 24px 0; display: flex; flex-direction: column; min-height: 100vh; }
+  .topo { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; font-size: 14px; color: var(--suave); padding: 0 6px 18px; }
+  .topo code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--texto); }
+  .topo .sep { color: var(--fraco); }
+  .palco-principal { flex: 1; display: grid; align-content: center; border: 1px solid var(--borda); background: var(--palco); border-radius: 2px; padding: 28px 24px 34px; min-height: 430px; }
+  .palco-principal[hidden] { display: none; }
+  .pergunta { margin: 0 0 22px; font-size: 15px; font-weight: 550; color: var(--texto); text-align: center; }
+  .variantes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; }
+  .variante { border: 1px solid transparent; background: transparent; color: inherit; font: inherit; padding: 10px 8px 8px; border-radius: 12px; cursor: pointer; display: grid; gap: 2px; justify-items: center; transition: background 120ms ease, border-color 120ms ease; }
+  .variante:hover, .variante:focus-visible { background: var(--ativo); border-color: var(--borda-forte); outline: none; }
+  .variante:focus-visible { box-shadow: 0 0 0 2px #5b7cff; }
+  .palco { position: relative; display: grid; place-items: center; width: 132px; height: 132px; }
+  .icone { width: 96px; height: 96px; display: grid; place-items: center; color: #ededeb; }
+  .icone svg { width: 96px; height: 96px; display: block; }
+  .grade { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; fill: none; stroke: #2a2a2a; stroke-width: 0.06; pointer-events: none; }
+  .grade .linhas { stroke-width: 0.035; opacity: 0.65; }
+  .grade .chave { stroke: #565656; stroke-width: 0.11; }
+  .grade .viva { stroke: #3a3a3a; stroke-width: 0.06; }
+  .grade .diagonal { stroke: #4a4a4a; stroke-width: 0.045; opacity: 0.55; }
+  .variante-rotulo { font-size: 11px; color: var(--suave); letter-spacing: 0.01em; }
+  .variante:hover .variante-rotulo, .variante:focus-visible .variante-rotulo { color: var(--texto); }
+  .uso-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 10px; margin-bottom: 14px; font-size: 13px; color: var(--suave); }
+  .uso-topo strong { color: var(--texto); font-weight: 550; }
+  .estilos-linha { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .celula { border: 1px solid transparent; background: transparent; color: inherit; padding: 6px; border-radius: 12px; cursor: pointer; transition: background 120ms ease, border-color 120ms ease; }
+  .celula:hover { background: var(--ativo); }
+  .celula.ativa { background: #171717; border-color: var(--borda-forte); }
+  .celula:focus-visible { outline: none; box-shadow: 0 0 0 2px #5b7cff; }
+  .celula .icone { color: #fff; }
+  .abas { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
+  .abas button { border: 0; background: transparent; color: var(--suave); font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 5px; cursor: pointer; }
+  .abas button:hover { color: var(--texto); }
+  .abas button[aria-selected="true"] { background: #242424; color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+  .abas button:focus-visible { outline: 2px solid #5b7cff; outline-offset: 2px; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; }
+  .acoes button { font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 7px; cursor: pointer; border: 1px solid var(--borda-forte); background: transparent; color: var(--texto); }
+  .acoes button:hover { background: var(--ativo); }
+  .acoes .primario { background: #ededeb; border-color: #ededeb; color: #111; font-weight: 550; }
+  .acoes .primario:hover { background: #fff; }
+  .acoes button:focus-visible { outline: 2px solid #5b7cff; outline-offset: 2px; }
+  .status-copia { font-size: 12px; color: var(--suave); min-width: 72px; }
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--borda); border-top: 0; background: #111; }
+  .passo { font-size: 12px; color: var(--fraco); padding: 12px 18px; border-right: 1px solid var(--borda); }
+  .passo:last-child { border-right: 0; }
+  .passo.ativo { background: var(--ativo); color: var(--texto); }
+  @media (max-width: 760px) {
+    .app { padding: 16px 12px 0; }
+    .palco { width: 104px; height: 104px; }
+    .icone, .icone svg, .grade { width: 76px; height: 76px; }
+    .variantes { gap: 4px; }
+    .passo { padding: 10px 8px; font-size: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .variante, .celula { transition: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo"><span>Using <code>icon-design</code></span><span class="sep">·</span><span id="status-topo">Designing 6 icons for you</span></div>
+  <section class="palco-principal" id="fase-escolha" aria-label="Pick your favourite">
+    <p class="pergunta">Which metaphor should the invoice icon draw?</p>
+    <div class="variantes" role="group" aria-label="Icon variants">
+<button class="variante" type="button" data-nome="fatura-1" title="Folha com cifrão no centro" aria-label="Page + dollar — Folha com cifrão no centro">
+      <span class="palco"><span class="icone"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g><path d="M7 2L15 2L20 7L20 19A3 3 0 0 1 17 22L7 22A3 3 0 0 1 4 19L4 5A3 3 0 0 1 7 2Z"/><path d="M15 2L15 5.5A1.5 1.5 0 0 0 16.5 7L20 7"/><path d="M9.8 12.4Q12 10.4 14.2 12.4Q14.2 14 12 14Q9.8 14 9.8 15.6Q12 17.6 14.2 15.6"/><path d="M12 9.6L12 18.4"/></g></svg></span><svg class="grade" viewBox="0 0 24 24" aria-hidden="true">
+    <g class="linhas"><path d="M1 0V24M0 1H24"/><path d="M2 0V24M0 2H24"/><path d="M3 0V24M0 3H24"/><path d="M4 0V24M0 4H24"/><path d="M5 0V24M0 5H24"/><path d="M6 0V24M0 6H24"/><path d="M7 0V24M0 7H24"/><path d="M8 0V24M0 8H24"/><path d="M9 0V24M0 9H24"/><path d="M10 0V24M0 10H24"/><path d="M11 0V24M0 11H24"/><path d="M12 0V24M0 12H24"/><path d="M13 0V24M0 13H24"/><path d="M14 0V24M0 14H24"/><path d="M15 0V24M0 15H24"/><path d="M16 0V24M0 16H24"/><path d="M17 0V24M0 17H24"/><path d="M18 0V24M0 18H24"/><path d="M19 0V24M0 19H24"/><path d="M20 0V24M0 20H24"/><path d="M21 0V24M0 21H24"/><path d="M22 0V24M0 22H24"/><path d="M23 0V24M0 23H24"/></g>
+    <rect class="viva" x="2" y="2" width="20" height="20"/>
+    <circle class="chave" cx="12" cy="12" r="10"/>
+    <rect class="chave" x="3" y="3" width="18" height="18"/>
+    <rect class="chave" x="4" y="2" width="16" height="20"/>
+    <rect class="chave" x="2" y="4" width="20" height="16"/>
+    <path class="diagonal" d="M2 2L22 22M22 2L2 22"/>
+  </svg></span>
+      <span class="variante-rotulo">Page + dollar</span>
+    </button>
+<button class="variante" type="button" data-nome="fatura-2" title="Folha com moeda no canto" aria-label="Page + coin — Folha com moeda no canto">
+      <span class="palco"><span class="icone"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><mask id="p-fatura-2-rounded-rounded-0" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white" stroke="none"/><g stroke="black" stroke-width="4.5" fill="black"><circle cx="16.5" cy="15.5" r="4"/><path d="M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1"/><path d="M16.5 11.1L16.5 19.9"/></g></mask><g mask="url(#p-fatura-2-rounded-rounded-0)"><path d="M6.5 2.5L12 2.5L16.5 7L16.5 18.5A3 3 0 0 1 13.5 21.5L6.5 21.5A3 3 0 0 1 3.5 18.5L3.5 5.5A3 3 0 0 1 6.5 2.5Z"/><path d="M12 2.5L12 5.5A1.5 1.5 0 0 0 13.5 7L16.5 7"/><path d="M7 12L11.5 12"/><path d="M7 16L10 16"/></g><g><circle cx="16.5" cy="15.5" r="4"/><path d="M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1"/><path d="M16.5 11.1L16.5 19.9"/></g></svg></span><svg class="grade" viewBox="0 0 24 24" aria-hidden="true">
+    <g class="linhas"><path d="M1 0V24M0 1H24"/><path d="M2 0V24M0 2H24"/><path d="M3 0V24M0 3H24"/><path d="M4 0V24M0 4H24"/><path d="M5 0V24M0 5H24"/><path d="M6 0V24M0 6H24"/><path d="M7 0V24M0 7H24"/><path d="M8 0V24M0 8H24"/><path d="M9 0V24M0 9H24"/><path d="M10 0V24M0 10H24"/><path d="M11 0V24M0 11H24"/><path d="M12 0V24M0 12H24"/><path d="M13 0V24M0 13H24"/><path d="M14 0V24M0 14H24"/><path d="M15 0V24M0 15H24"/><path d="M16 0V24M0 16H24"/><path d="M17 0V24M0 17H24"/><path d="M18 0V24M0 18H24"/><path d="M19 0V24M0 19H24"/><path d="M20 0V24M0 20H24"/><path d="M21 0V24M0 21H24"/><path d="M22 0V24M0 22H24"/><path d="M23 0V24M0 23H24"/></g>
+    <rect class="viva" x="2" y="2" width="20" height="20"/>
+    <circle class="chave" cx="12" cy="12" r="10"/>
+    <rect class="chave" x="3" y="3" width="18" height="18"/>
+    <rect class="chave" x="4" y="2" width="16" height="20"/>
+    <rect class="chave" x="2" y="4" width="20" height="16"/>
+    <path class="diagonal" d="M2 2L22 22M22 2L2 22"/>
+  </svg></span>
+      <span class="variante-rotulo">Page + coin</span>
+    </button>
+<button class="variante" type="button" data-nome="fatura-3" title="Folha com cifrão e linha de total" aria-label="Page + dollar lines — Folha com cifrão e linha de total">
+      <span class="palco"><span class="icone"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g><path d="M7 2L15 2L20 7L20 19A3 3 0 0 1 17 22L7 22A3 3 0 0 1 4 19L4 5A3 3 0 0 1 7 2Z"/><path d="M15 2L15 5.5A1.5 1.5 0 0 0 16.5 7L20 7"/><path d="M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1"/><path d="M12 7.1L12 15.9"/><path d="M8 17L16 17"/></g></svg></span><svg class="grade" viewBox="0 0 24 24" aria-hidden="true">
+    <g class="linhas"><path d="M1 0V24M0 1H24"/><path d="M2 0V24M0 2H24"/><path d="M3 0V24M0 3H24"/><path d="M4 0V24M0 4H24"/><path d="M5 0V24M0 5H24"/><path d="M6 0V24M0 6H24"/><path d="M7 0V24M0 7H24"/><path d="M8 0V24M0 8H24"/><path d="M9 0V24M0 9H24"/><path d="M10 0V24M0 10H24"/><path d="M11 0V24M0 11H24"/><path d="M12 0V24M0 12H24"/><path d="M13 0V24M0 13H24"/><path d="M14 0V24M0 14H24"/><path d="M15 0V24M0 15H24"/><path d="M16 0V24M0 16H24"/><path d="M17 0V24M0 17H24"/><path d="M18 0V24M0 18H24"/><path d="M19 0V24M0 19H24"/><path d="M20 0V24M0 20H24"/><path d="M21 0V24M0 21H24"/><path d="M22 0V24M0 22H24"/><path d="M23 0V24M0 23H24"/></g>
+    <rect class="viva" x="2" y="2" width="20" height="20"/>
+    <circle class="chave" cx="12" cy="12" r="10"/>
+    <rect class="chave" x="3" y="3" width="18" height="18"/>
+    <rect class="chave" x="4" y="2" width="16" height="20"/>
+    <rect class="chave" x="2" y="4" width="20" height="16"/>
+    <path class="diagonal" d="M2 2L22 22M22 2L2 22"/>
+  </svg></span>
+      <span class="variante-rotulo">Page + dollar lines</span>
+    </button>
+<button class="variante" type="button" data-nome="fatura-4" title="Folha com cifrão no topo e linhas de itens" aria-label="Page + dollar header — Folha com cifrão no topo e linhas de itens">
+      <span class="palco"><span class="icone"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g><path d="M7 2L15 2L20 7L20 19A3 3 0 0 1 17 22L7 22A3 3 0 0 1 4 19L4 5A3 3 0 0 1 7 2Z"/><path d="M15 2L15 5.5A1.5 1.5 0 0 0 16.5 7L20 7"/><path d="M9.8 8.9Q12 6.9 14.2 8.9Q14.2 10.5 12 10.5Q9.8 10.5 9.8 12.1Q12 14.1 14.2 12.1"/><path d="M12 6.1L12 14.9"/><path d="M8 16L16 16"/><path d="M8 18.8L13 18.8"/></g></svg></span><svg class="grade" viewBox="0 0 24 24" aria-hidden="true">
+    <g class="linhas"><path d="M1 0V24M0 1H24"/><path d="M2 0V24M0 2H24"/><path d="M3 0V24M0 3H24"/><path d="M4 0V24M0 4H24"/><path d="M5 0V24M0 5H24"/><path d="M6 0V24M0 6H24"/><path d="M7 0V24M0 7H24"/><path d="M8 0V24M0 8H24"/><path d="M9 0V24M0 9H24"/><path d="M10 0V24M0 10H24"/><path d="M11 0V24M0 11H24"/><path d="M12 0V24M0 12H24"/><path d="M13 0V24M0 13H24"/><path d="M14 0V24M0 14H24"/><path d="M15 0V24M0 15H24"/><path d="M16 0V24M0 16H24"/><path d="M17 0V24M0 17H24"/><path d="M18 0V24M0 18H24"/><path d="M19 0V24M0 19H24"/><path d="M20 0V24M0 20H24"/><path d="M21 0V24M0 21H24"/><path d="M22 0V24M0 22H24"/><path d="M23 0V24M0 23H24"/></g>
+    <rect class="viva" x="2" y="2" width="20" height="20"/>
+    <circle class="chave" cx="12" cy="12" r="10"/>
+    <rect class="chave" x="3" y="3" width="18" height="18"/>
+    <rect class="chave" x="4" y="2" width="16" height="20"/>
+    <rect class="chave" x="2" y="4" width="20" height="16"/>
+    <path class="diagonal" d="M2 2L22 22M22 2L2 22"/>
+  </svg></span>
+      <span class="variante-rotulo">Page + dollar header</span>
+    </button>
+<button class="variante" type="button" data-nome="fatura-5" title="Recibo com borda serrilhada e cifrão" aria-label="Receipt + dollar — Recibo com borda serrilhada e cifrão">
+      <span class="palco"><span class="icone"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g><path d="M8 2.5L16 2.5A3 3 0 0 1 19 5.5L19 19.95A0.84 0.84 0 0 1 17.7 20.65L17.22 20.34A1.5 1.5 0 0 0 15.58 20.34L14.59 20.98A1.5 1.5 0 0 1 12.99 21.01L11.78 20.27A1.5 1.5 0 0 0 10.22 20.27L8.93 21.06A1.5 1.5 0 0 1 7.45 21.1L5.8 20.22A1.5 1.5 0 0 1 5 18.9L5 5.5A3 3 0 0 1 8 2.5Z"/><path d="M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1"/><path d="M12 7.1L12 15.9"/></g></svg></span><svg class="grade" viewBox="0 0 24 24" aria-hidden="true">
+    <g class="linhas"><path d="M1 0V24M0 1H24"/><path d="M2 0V24M0 2H24"/><path d="M3 0V24M0 3H24"/><path d="M4 0V24M0 4H24"/><path d="M5 0V24M0 5H24"/><path d="M6 0V24M0 6H24"/><path d="M7 0V24M0 7H24"/><path d="M8 0V24M0 8H24"/><path d="M9 0V24M0 9H24"/><path d="M10 0V24M0 10H24"/><path d="M11 0V24M0 11H24"/><path d="M12 0V24M0 12H24"/><path d="M13 0V24M0 13H24"/><path d="M14 0V24M0 14H24"/><path d="M15 0V24M0 15H24"/><path d="M16 0V24M0 16H24"/><path d="M17 0V24M0 17H24"/><path d="M18 0V24M0 18H24"/><path d="M19 0V24M0 19H24"/><path d="M20 0V24M0 20H24"/><path d="M21 0V24M0 21H24"/><path d="M22 0V24M0 22H24"/><path d="M23 0V24M0 23H24"/></g>
+    <rect class="viva" x="2" y="2" width="20" height="20"/>
+    <circle class="chave" cx="12" cy="12" r="10"/>
+    <rect class="chave" x="3" y="3" width="18" height="18"/>
+    <rect class="chave" x="4" y="2" width="16" height="20"/>
+    <rect class="chave" x="2" y="4" width="20" height="16"/>
+    <path class="diagonal" d="M2 2L22 22M22 2L2 22"/>
+  </svg></span>
+      <span class="variante-rotulo">Receipt + dollar</span>
+    </button>
+<button class="variante" type="button" data-nome="fatura-6" title="Recibo com cifrão e linha de total" aria-label="Receipt + dollar line — Recibo com cifrão e linha de total">
+      <span class="palco"><span class="icone"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g><path d="M8 2.5L16 2.5A3 3 0 0 1 19 5.5L19 19.95A0.84 0.84 0 0 1 17.7 20.65L17.22 20.34A1.5 1.5 0 0 0 15.58 20.34L14.59 20.98A1.5 1.5 0 0 1 12.99 21.01L11.78 20.27A1.5 1.5 0 0 0 10.22 20.27L8.93 21.06A1.5 1.5 0 0 1 7.45 21.1L5.8 20.22A1.5 1.5 0 0 1 5 18.9L5 5.5A3 3 0 0 1 8 2.5Z"/><path d="M9.8 8.4Q12 6.4 14.2 8.4Q14.2 10 12 10Q9.8 10 9.8 11.6Q12 13.6 14.2 11.6"/><path d="M12 5.6L12 14.4"/><path d="M8.5 17L15.5 17"/></g></svg></span><svg class="grade" viewBox="0 0 24 24" aria-hidden="true">
+    <g class="linhas"><path d="M1 0V24M0 1H24"/><path d="M2 0V24M0 2H24"/><path d="M3 0V24M0 3H24"/><path d="M4 0V24M0 4H24"/><path d="M5 0V24M0 5H24"/><path d="M6 0V24M0 6H24"/><path d="M7 0V24M0 7H24"/><path d="M8 0V24M0 8H24"/><path d="M9 0V24M0 9H24"/><path d="M10 0V24M0 10H24"/><path d="M11 0V24M0 11H24"/><path d="M12 0V24M0 12H24"/><path d="M13 0V24M0 13H24"/><path d="M14 0V24M0 14H24"/><path d="M15 0V24M0 15H24"/><path d="M16 0V24M0 16H24"/><path d="M17 0V24M0 17H24"/><path d="M18 0V24M0 18H24"/><path d="M19 0V24M0 19H24"/><path d="M20 0V24M0 20H24"/><path d="M21 0V24M0 21H24"/><path d="M22 0V24M0 22H24"/><path d="M23 0V24M0 23H24"/></g>
+    <rect class="viva" x="2" y="2" width="20" height="20"/>
+    <circle class="chave" cx="12" cy="12" r="10"/>
+    <rect class="chave" x="3" y="3" width="18" height="18"/>
+    <rect class="chave" x="4" y="2" width="16" height="20"/>
+    <rect class="chave" x="2" y="4" width="20" height="16"/>
+    <path class="diagonal" d="M2 2L22 22M22 2L2 22"/>
+  </svg></span>
+      <span class="variante-rotulo">Receipt + dollar line</span>
+    </button>
+    </div>
+  </section>
+  <section class="palco-principal" id="fase-uso" hidden aria-label="Use it, ask for more">
+    <div class="uso-topo"><strong id="nome-escolhido"></strong><span id="uso-escolhido"></span></div>
+    <div class="estilos-linha" id="estilos-linha"></div>
+    <div class="abas" role="tablist" aria-label="Corner style"><button type="button" role="tab" data-estilo="rounded" aria-selected="true">Rounded</button><button type="button" role="tab" data-estilo="pill" aria-selected="false">Pill</button><button type="button" role="tab" data-estilo="sharp" aria-selected="false">Sharp</button></div>
+    <div class="acoes">
+      <button class="primario" id="copiar" type="button">Copy SVG</button>
+      <button class="secundario" id="voltar" type="button">Pick again</button>
+      <span class="status-copia" id="status-copia" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+  <footer class="passos" aria-label="Flow progress">
+    <div class="passo" data-passo="ask">Ask for a new icon</div>
+    <div class="passo ativo" data-passo="pick" aria-current="step">Pick your favourite</div>
+    <div class="passo" data-passo="use">Use it, ask for more</div>
+  </footer>
+</div>
+<script type="application/json" id="dados">{"estilos":["rounded","pill","sharp"],"estiloInicial":"rounded","dados":{"fatura-1":{"nome":"fatura-1","rotulo":"Page + dollar","uso":"Folha com cifrão no centro","svgs":{"rounded":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M7 2L15 2L20 7L20 19A3 3 0 0 1 17 22L7 22A3 3 0 0 1 4 19L4 5A3 3 0 0 1 7 2Z\"/>\u003cpath d=\"M15 2L15 5.5A1.5 1.5 0 0 0 16.5 7L20 7\"/>\u003cpath d=\"M9.8 12.4Q12 10.4 14.2 12.4Q14.2 14 12 14Q9.8 14 9.8 15.6Q12 17.6 14.2 15.6\"/>\u003cpath d=\"M12 9.6L12 18.4\"/>\u003c/g>\u003c/svg>","pill":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M8.5 2L15 2L20 7L20 17.5A4.5 4.5 0 0 1 15.5 22L8.5 22A4.5 4.5 0 0 1 4 17.5L4 6.5A4.5 4.5 0 0 1 8.5 2Z\"/>\u003cpath d=\"M15 2L15 4.75A2.25 2.25 0 0 0 17.25 7L20 7\"/>\u003cpath d=\"M9.8 12.4Q12 10.4 14.2 12.4Q14.2 14 12 14Q9.8 14 9.8 15.6Q12 17.6 14.2 15.6\"/>\u003cpath d=\"M12 9.6L12 18.4\"/>\u003c/g>\u003c/svg>","sharp":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\u003cg>\u003cpath d=\"M4 2L15 2L20 7L20 22L4 22Z\"/>\u003cpath d=\"M15 2L15 7L20 7\"/>\u003cpath d=\"M9.8 12.4Q12 10.4 14.2 12.4Q14.2 14 12 14Q9.8 14 9.8 15.6Q12 17.6 14.2 15.6\"/>\u003cpath d=\"M12 8.85L12 19.15\"/>\u003c/g>\u003c/svg>"}},"fatura-2":{"nome":"fatura-2","rotulo":"Page + coin","uso":"Folha com moeda no canto","svgs":{"rounded":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cmask id=\"u-fatura-2-rounded-rounded-0\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\u003crect width=\"24\" height=\"24\" fill=\"white\" stroke=\"none\"/>\u003cg stroke=\"black\" stroke-width=\"4.5\" fill=\"black\">\u003ccircle cx=\"16.5\" cy=\"15.5\" r=\"4\"/>\u003cpath d=\"M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1\"/>\u003cpath d=\"M16.5 11.1L16.5 19.9\"/>\u003c/g>\u003c/mask>\u003cg mask=\"url(#u-fatura-2-rounded-rounded-0)\">\u003cpath d=\"M6.5 2.5L12 2.5L16.5 7L16.5 18.5A3 3 0 0 1 13.5 21.5L6.5 21.5A3 3 0 0 1 3.5 18.5L3.5 5.5A3 3 0 0 1 6.5 2.5Z\"/>\u003cpath d=\"M12 2.5L12 5.5A1.5 1.5 0 0 0 13.5 7L16.5 7\"/>\u003cpath d=\"M7 12L11.5 12\"/>\u003cpath d=\"M7 16L10 16\"/>\u003c/g>\u003cg>\u003ccircle cx=\"16.5\" cy=\"15.5\" r=\"4\"/>\u003cpath d=\"M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1\"/>\u003cpath d=\"M16.5 11.1L16.5 19.9\"/>\u003c/g>\u003c/svg>","pill":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cmask id=\"u-fatura-2-pill-pill-0\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\u003crect width=\"24\" height=\"24\" fill=\"white\" stroke=\"none\"/>\u003cg stroke=\"black\" stroke-width=\"4.5\" fill=\"black\">\u003ccircle cx=\"16.5\" cy=\"15.5\" r=\"4\"/>\u003cpath d=\"M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1\"/>\u003cpath d=\"M16.5 11.1L16.5 19.9\"/>\u003c/g>\u003c/mask>\u003cg mask=\"url(#u-fatura-2-pill-pill-0)\">\u003cpath d=\"M7.75 2.5L12 2.5L16.5 7L16.5 17A4.5 4.5 0 0 1 12 21.5L8 21.5A4.5 4.5 0 0 1 3.5 17L3.5 6.75A4.25 4.25 0 0 1 7.75 2.5Z\"/>\u003cpath d=\"M12 2.5L12 4.75A2.25 2.25 0 0 0 14.25 7L16.5 7\"/>\u003cpath d=\"M7 12L11.5 12\"/>\u003cpath d=\"M7 16L10 16\"/>\u003c/g>\u003cg>\u003ccircle cx=\"16.5\" cy=\"15.5\" r=\"4\"/>\u003cpath d=\"M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1\"/>\u003cpath d=\"M16.5 11.1L16.5 19.9\"/>\u003c/g>\u003c/svg>","sharp":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\u003cmask id=\"u-fatura-2-sharp-sharp-0\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\u003crect width=\"24\" height=\"24\" fill=\"white\" stroke=\"none\"/>\u003cg stroke=\"black\" stroke-width=\"4.5\" fill=\"black\">\u003ccircle cx=\"16.5\" cy=\"15.5\" r=\"4\"/>\u003cpath d=\"M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1\"/>\u003cpath d=\"M16.5 10.35L16.5 20.65\"/>\u003c/g>\u003c/mask>\u003cg mask=\"url(#u-fatura-2-sharp-sharp-0)\">\u003cpath d=\"M3.5 2.5L12 2.5L16.5 7L16.5 21.5L3.5 21.5Z\"/>\u003cpath d=\"M12 2.5L12 7L16.5 7\"/>\u003cpath d=\"M6.25 12L12.25 12\"/>\u003cpath d=\"M6.25 16L10.75 16\"/>\u003c/g>\u003cg>\u003ccircle cx=\"16.5\" cy=\"15.5\" r=\"4\"/>\u003cpath d=\"M14.3 13.9Q16.5 11.9 18.7 13.9Q18.7 15.5 16.5 15.5Q14.3 15.5 14.3 17.1Q16.5 19.1 18.7 17.1\"/>\u003cpath d=\"M16.5 10.35L16.5 20.65\"/>\u003c/g>\u003c/svg>"}},"fatura-3":{"nome":"fatura-3","rotulo":"Page + dollar lines","uso":"Folha com cifrão e linha de total","svgs":{"rounded":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M7 2L15 2L20 7L20 19A3 3 0 0 1 17 22L7 22A3 3 0 0 1 4 19L4 5A3 3 0 0 1 7 2Z\"/>\u003cpath d=\"M15 2L15 5.5A1.5 1.5 0 0 0 16.5 7L20 7\"/>\u003cpath d=\"M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1\"/>\u003cpath d=\"M12 7.1L12 15.9\"/>\u003cpath d=\"M8 17L16 17\"/>\u003c/g>\u003c/svg>","pill":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M8.5 2L15 2L20 7L20 17.5A4.5 4.5 0 0 1 15.5 22L8.5 22A4.5 4.5 0 0 1 4 17.5L4 6.5A4.5 4.5 0 0 1 8.5 2Z\"/>\u003cpath d=\"M15 2L15 4.75A2.25 2.25 0 0 0 17.25 7L20 7\"/>\u003cpath d=\"M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1\"/>\u003cpath d=\"M12 7.1L12 15.9\"/>\u003cpath d=\"M8 17L16 17\"/>\u003c/g>\u003c/svg>","sharp":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\u003cg>\u003cpath d=\"M4 2L15 2L20 7L20 22L4 22Z\"/>\u003cpath d=\"M15 2L15 7L20 7\"/>\u003cpath d=\"M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1\"/>\u003cpath d=\"M12 6.35L12 16.65\"/>\u003cpath d=\"M7.25 17L16.75 17\"/>\u003c/g>\u003c/svg>"}},"fatura-4":{"nome":"fatura-4","rotulo":"Page + dollar header","uso":"Folha com cifrão no topo e linhas de itens","svgs":{"rounded":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M7 2L15 2L20 7L20 19A3 3 0 0 1 17 22L7 22A3 3 0 0 1 4 19L4 5A3 3 0 0 1 7 2Z\"/>\u003cpath d=\"M15 2L15 5.5A1.5 1.5 0 0 0 16.5 7L20 7\"/>\u003cpath d=\"M9.8 8.9Q12 6.9 14.2 8.9Q14.2 10.5 12 10.5Q9.8 10.5 9.8 12.1Q12 14.1 14.2 12.1\"/>\u003cpath d=\"M12 6.1L12 14.9\"/>\u003cpath d=\"M8 16L16 16\"/>\u003cpath d=\"M8 18.8L13 18.8\"/>\u003c/g>\u003c/svg>","pill":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M8.5 2L15 2L20 7L20 17.5A4.5 4.5 0 0 1 15.5 22L8.5 22A4.5 4.5 0 0 1 4 17.5L4 6.5A4.5 4.5 0 0 1 8.5 2Z\"/>\u003cpath d=\"M15 2L15 4.75A2.25 2.25 0 0 0 17.25 7L20 7\"/>\u003cpath d=\"M9.8 8.9Q12 6.9 14.2 8.9Q14.2 10.5 12 10.5Q9.8 10.5 9.8 12.1Q12 14.1 14.2 12.1\"/>\u003cpath d=\"M12 6.1L12 14.9\"/>\u003cpath d=\"M8 16L16 16\"/>\u003cpath d=\"M8 18.8L13 18.8\"/>\u003c/g>\u003c/svg>","sharp":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\u003cg>\u003cpath d=\"M4 2L15 2L20 7L20 22L4 22Z\"/>\u003cpath d=\"M15 2L15 7L20 7\"/>\u003cpath d=\"M9.8 8.9Q12 6.9 14.2 8.9Q14.2 10.5 12 10.5Q9.8 10.5 9.8 12.1Q12 14.1 14.2 12.1\"/>\u003cpath d=\"M12 5.35L12 15.65\"/>\u003cpath d=\"M7.25 16L16.75 16\"/>\u003cpath d=\"M7.25 18.8L13.75 18.8\"/>\u003c/g>\u003c/svg>"}},"fatura-5":{"nome":"fatura-5","rotulo":"Receipt + dollar","uso":"Recibo com borda serrilhada e cifrão","svgs":{"rounded":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M8 2.5L16 2.5A3 3 0 0 1 19 5.5L19 19.95A0.84 0.84 0 0 1 17.7 20.65L17.22 20.34A1.5 1.5 0 0 0 15.58 20.34L14.59 20.98A1.5 1.5 0 0 1 12.99 21.01L11.78 20.27A1.5 1.5 0 0 0 10.22 20.27L8.93 21.06A1.5 1.5 0 0 1 7.45 21.1L5.8 20.22A1.5 1.5 0 0 1 5 18.9L5 5.5A3 3 0 0 1 8 2.5Z\"/>\u003cpath d=\"M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1\"/>\u003cpath d=\"M12 7.1L12 15.9\"/>\u003c/g>\u003c/svg>","pill":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M9.5 2.5L14.5 2.5A4.5 4.5 0 0 1 19 7L19 19.95A0.84 0.84 0 0 1 17.7 20.65L17.63 20.61A2.25 2.25 0 0 0 15.17 20.61L14.99 20.72A2.25 2.25 0 0 1 12.59 20.76L12.17 20.51A2.25 2.25 0 0 0 9.83 20.51L9.29 20.84A2.25 2.25 0 0 1 7.07 20.9L6.19 20.43A2.25 2.25 0 0 1 5 18.45L5 7A4.5 4.5 0 0 1 9.5 2.5Z\"/>\u003cpath d=\"M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1\"/>\u003cpath d=\"M12 7.1L12 15.9\"/>\u003c/g>\u003c/svg>","sharp":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\u003cg>\u003cpath d=\"M5 2.5L19 2.5L19 21.5L16.4 19.8L13.8 21.5L11 19.8L8.2 21.5L5 19.8Z\"/>\u003cpath d=\"M9.8 9.9Q12 7.9 14.2 9.9Q14.2 11.5 12 11.5Q9.8 11.5 9.8 13.1Q12 15.1 14.2 13.1\"/>\u003cpath d=\"M12 6.35L12 16.65\"/>\u003c/g>\u003c/svg>"}},"fatura-6":{"nome":"fatura-6","rotulo":"Receipt + dollar line","uso":"Recibo com cifrão e linha de total","svgs":{"rounded":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M8 2.5L16 2.5A3 3 0 0 1 19 5.5L19 19.95A0.84 0.84 0 0 1 17.7 20.65L17.22 20.34A1.5 1.5 0 0 0 15.58 20.34L14.59 20.98A1.5 1.5 0 0 1 12.99 21.01L11.78 20.27A1.5 1.5 0 0 0 10.22 20.27L8.93 21.06A1.5 1.5 0 0 1 7.45 21.1L5.8 20.22A1.5 1.5 0 0 1 5 18.9L5 5.5A3 3 0 0 1 8 2.5Z\"/>\u003cpath d=\"M9.8 8.4Q12 6.4 14.2 8.4Q14.2 10 12 10Q9.8 10 9.8 11.6Q12 13.6 14.2 11.6\"/>\u003cpath d=\"M12 5.6L12 14.4\"/>\u003cpath d=\"M8.5 17L15.5 17\"/>\u003c/g>\u003c/svg>","pill":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg>\u003cpath d=\"M9.5 2.5L14.5 2.5A4.5 4.5 0 0 1 19 7L19 19.95A0.84 0.84 0 0 1 17.7 20.65L17.63 20.61A2.25 2.25 0 0 0 15.17 20.61L14.99 20.72A2.25 2.25 0 0 1 12.59 20.76L12.17 20.51A2.25 2.25 0 0 0 9.83 20.51L9.29 20.84A2.25 2.25 0 0 1 7.07 20.9L6.19 20.43A2.25 2.25 0 0 1 5 18.45L5 7A4.5 4.5 0 0 1 9.5 2.5Z\"/>\u003cpath d=\"M9.8 8.4Q12 6.4 14.2 8.4Q14.2 10 12 10Q9.8 10 9.8 11.6Q12 13.6 14.2 11.6\"/>\u003cpath d=\"M12 5.6L12 14.4\"/>\u003cpath d=\"M8.5 17L15.5 17\"/>\u003c/g>\u003c/svg>","sharp":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\u003cg>\u003cpath d=\"M5 2.5L19 2.5L19 21.5L16.4 19.8L13.8 21.5L11 19.8L8.2 21.5L5 19.8Z\"/>\u003cpath d=\"M9.8 8.4Q12 6.4 14.2 8.4Q14.2 10 12 10Q9.8 10 9.8 11.6Q12 13.6 14.2 11.6\"/>\u003cpath d=\"M12 4.85L12 15.15\"/>\u003cpath d=\"M7.75 17L16.25 17\"/>\u003c/g>\u003c/svg>"}}}}</script>
+<script>
+  const dados = JSON.parse(document.getElementById('dados').textContent)
+  const faseEscolha = document.getElementById('fase-escolha')
+  const faseUso = document.getElementById('fase-uso')
+  const linha = document.getElementById('estilos-linha')
+  const abasEl = document.querySelector('.abas')
+  const nomeEl = document.getElementById('nome-escolhido')
+  const usoEl = document.getElementById('uso-escolhido')
+  const statusTopo = document.getElementById('status-topo')
+  const statusCopia = document.getElementById('status-copia')
+  const passos = [...document.querySelectorAll('.passo')]
+  let escolhido = null
+  let estiloAtivo = dados.estiloInicial
+
+  const grade = "\u003csvg class=\"grade\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    \u003cg class=\"linhas\">\u003cpath d=\"M1 0V24M0 1H24\"/>\u003cpath d=\"M2 0V24M0 2H24\"/>\u003cpath d=\"M3 0V24M0 3H24\"/>\u003cpath d=\"M4 0V24M0 4H24\"/>\u003cpath d=\"M5 0V24M0 5H24\"/>\u003cpath d=\"M6 0V24M0 6H24\"/>\u003cpath d=\"M7 0V24M0 7H24\"/>\u003cpath d=\"M8 0V24M0 8H24\"/>\u003cpath d=\"M9 0V24M0 9H24\"/>\u003cpath d=\"M10 0V24M0 10H24\"/>\u003cpath d=\"M11 0V24M0 11H24\"/>\u003cpath d=\"M12 0V24M0 12H24\"/>\u003cpath d=\"M13 0V24M0 13H24\"/>\u003cpath d=\"M14 0V24M0 14H24\"/>\u003cpath d=\"M15 0V24M0 15H24\"/>\u003cpath d=\"M16 0V24M0 16H24\"/>\u003cpath d=\"M17 0V24M0 17H24\"/>\u003cpath d=\"M18 0V24M0 18H24\"/>\u003cpath d=\"M19 0V24M0 19H24\"/>\u003cpath d=\"M20 0V24M0 20H24\"/>\u003cpath d=\"M21 0V24M0 21H24\"/>\u003cpath d=\"M22 0V24M0 22H24\"/>\u003cpath d=\"M23 0V24M0 23H24\"/>\u003c/g>\n    \u003crect class=\"viva\" x=\"2\" y=\"2\" width=\"20\" height=\"20\"/>\n    \u003ccircle class=\"chave\" cx=\"12\" cy=\"12\" r=\"10\"/>\n    \u003crect class=\"chave\" x=\"3\" y=\"3\" width=\"18\" height=\"18\"/>\n    \u003crect class=\"chave\" x=\"4\" y=\"2\" width=\"16\" height=\"20\"/>\n    \u003crect class=\"chave\" x=\"2\" y=\"4\" width=\"20\" height=\"16\"/>\n    \u003cpath class=\"diagonal\" d=\"M2 2L22 22M22 2L2 22\"/>\n  \u003c/svg>"
+  const rotulos = { sharp: 'Sharp', rounded: 'Rounded', pill: 'Pill' }
+
+  function marcarPasso(qual) {
+    for (const p of passos) {
+      const on = p.dataset.passo === qual
+      p.classList.toggle('ativo', on)
+      if (on) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current')
+    }
+  }
+
+  function renderEstilos() {
+    const item = dados.dados[escolhido]
+    linha.innerHTML = dados.estilos.map((estilo) => (
+      '<button type="button" class="celula' + (estilo === estiloAtivo ? ' ativa' : '') + '" data-estilo="' + estilo + '" aria-label="' + rotulos[estilo] + '" aria-pressed="' + (estilo === estiloAtivo) + '">' +
+        '<span class="palco"><span class="icone">' + item.svgs[estilo] + '</span>' + grade + '</span>' +
+      '</button>'
+    )).join('')
+    abasEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.estilo === estiloAtivo)))
+  }
+
+  function abrirEscolha() {
+    escolhido = null
+    faseUso.hidden = true
+    faseEscolha.hidden = false
+    statusTopo.textContent = 'Designing ' + Object.keys(dados.dados).length + ' icons for you'
+    marcarPasso('pick')
+  }
+
+  function abrirUso(nome, estilo) {
+    if (!dados.dados[nome]) return
+    escolhido = nome
+    if (estilo && dados.estilos.includes(estilo)) estiloAtivo = estilo
+    const item = dados.dados[nome]
+    nomeEl.textContent = item.rotulo
+    usoEl.textContent = item.uso
+    renderEstilos()
+    faseEscolha.hidden = true
+    faseUso.hidden = false
+    statusTopo.textContent = 'Use it, ask for more'
+    statusCopia.textContent = ''
+    marcarPasso('use')
+  }
+
+  document.querySelectorAll('.variante').forEach((b) => b.addEventListener('click', () => abrirUso(b.dataset.nome)))
+  linha.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.celula'); if (!b) return
+    estiloAtivo = b.dataset.estilo; renderEstilos()
+  })
+  abasEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return
+    estiloAtivo = b.dataset.estilo; renderEstilos()
+  })
+  document.getElementById('copiar').addEventListener('click', async () => {
+    if (!escolhido) return
+    const svg = dados.dados[escolhido].svgs[estiloAtivo]
+    try {
+      await navigator.clipboard.writeText(svg)
+      statusCopia.textContent = 'SVG copied'
+    } catch {
+      statusCopia.textContent = 'Copy failed'
+    }
+    setTimeout(() => { statusCopia.textContent = '' }, 1600)
+  })
+  document.getElementById('voltar').addEventListener('click', abrirEscolha)
+
+  const params = new URLSearchParams(location.search)
+  const inicial = params.get('pick')
+  const estiloPedido = params.get('estilo')
+  if (inicial && dados.dados[inicial]) abrirUso(inicial, estiloPedido)
+</script>
+</body>
+</html>

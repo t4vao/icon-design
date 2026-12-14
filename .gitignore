@@ -1,0 +1,4 @@
+node_modules
+.icon-design
+*.log
+.DS_Store

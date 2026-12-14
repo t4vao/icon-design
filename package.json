@@ -1,0 +1,54 @@
+{
+  "name": "icon-design",
+  "version": "0.1.0",
+  "description": "A small icon design system: 24 grid, 1.5 stroke, sharp/rounded/pill corners, a picker flow for new icons, and an agent skill.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Gustavo",
+  "keywords": [
+    "icons",
+    "icon-design",
+    "svg",
+    "react",
+    "design-system",
+    "agent-skill"
+  ],
+  "exports": {
+    ".": "./src/index.js",
+    "./geometria": "./src/geometria.js",
+    "./motor": "./src/motor.js",
+    "./validar": "./src/validar.js",
+    "./react": "./src/react.js",
+    "./sets/demo": "./sets/demo.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "icon-design": "./bin/icon-design.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "sets",
+    "skills",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate": "node bin/icon-design.mjs validate --set sets/demo.js",
+    "build:docs": "node scripts/build-docs.mjs",
+    "check": "npm run validate && npm test"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "react": "19.2.7"
+  }
+}
